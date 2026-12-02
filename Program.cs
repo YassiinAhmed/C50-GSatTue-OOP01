@@ -1,4 +1,5 @@
-﻿using System.Security.Principal;
+﻿using System.Numerics;
+using System.Security.Principal;
 
 namespace Session06Task
 {
@@ -35,7 +36,26 @@ namespace Session06Task
             //Invalid values can be rejected while keeping the previous valid value.
 
             #endregion
+            #region Part 02 : Practical Smart Delivery Management System
+            #region 1. Create a DeliveryAddress struct with:-
+            //• City of type string.
+            //• Street of type string.
+            //• BuildingNumber of type int.
+            //• A constructor that initializes all fields.
+            //• A GetFullAddress() method that returns the complete address as one string.
+            //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
+            //the original did not change.
+            DeliveryAddress deliveryAddress1 = new DeliveryAddress("Cairo","Merghany", 144);
+            
+            
+            DeliveryAddress deliveryAddress2 = deliveryAddress1;
+            deliveryAddress2.City = "Alex";
+            Console.WriteLine(deliveryAddress1.GetFullAddress()); // Cairo, Merghany, 144
+            
+            Console.WriteLine(deliveryAddress2.GetFullAddress()); // Alex, Merghany, 144
 
+            #endregion
+            #endregion
 
         }
     }
