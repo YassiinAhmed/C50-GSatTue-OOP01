@@ -1,4 +1,7 @@
-﻿using System.Numerics;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.Metrics;
+using System.Numerics;
 using System.Security.Principal;
 
 namespace Session06Task
@@ -45,18 +48,47 @@ namespace Session06Task
             //• A GetFullAddress() method that returns the complete address as one string.
             //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
             //the original did not change.
-            DeliveryAddress deliveryAddress1 = new DeliveryAddress("Cairo","Merghany", 144);
-            
-            
-            DeliveryAddress deliveryAddress2 = deliveryAddress1;
-            deliveryAddress2.City = "Alex";
-            Console.WriteLine(deliveryAddress1.GetFullAddress()); // Cairo, Merghany, 144
-            
-            Console.WriteLine(deliveryAddress2.GetFullAddress()); // Alex, Merghany, 144
+            //DeliveryAddress deliveryAddress1 = new DeliveryAddress("Cairo","Merghany", 144);
+
+
+            //DeliveryAddress deliveryAddress2 = deliveryAddress1;
+            //deliveryAddress2.City = "Alex";
+            //Console.WriteLine(deliveryAddress1.GetFullAddress()); // Cairo, Merghany, 144
+
+            //Console.WriteLine(deliveryAddress2.GetFullAddress()); // Alex, Merghany, 144
 
             #endregion
-            #endregion
 
-        }
+            #region 2.Ceate a Shipment struct
+            //The struct should contain the following private fields:
+            //● TrackingCode
+            //● Description
+            //● Weight
+            //● DeliveryFee
+
+            //It should also contain a public property:
+            //● Destination(DeliveryAddress)
+            //Apply proper encapsulation using public properties with the following validation rules:
+            //● TrackingCode cannot be null, empty, or whitespace.
+            //● Description cannot be null, empty, or whitespace.
+            //● Weight must be greater than 0.
+            //● DeliveryFee must be greater than 0.
+            //● If an invalid value is assigned, keep the previous valid value.
+
+
+            //Add the following properties:
+            //● TrackingCode: read-only from outside the struct.
+            //● Description: read/write property with validation.
+            //● Weight: read/write property with validation.
+            //● DeliveryFee: public getter and private setter.
+            //● Destination: public read/write property.
+            //● EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5)
+            //The EstimatedCost value must be calculated when requested and must not be stored in a separate field
+
+
+    #endregion
+    #endregion
+
+}
     }
 }
